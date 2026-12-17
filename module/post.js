@@ -20,7 +20,11 @@ postcaption:{
 likes: [{
     type: mongoose.Schema.Types.ObjectId,
     ref: "User"
-}]
+}],
+// profilePic: {
+//     type:string,
+   
+//   }
 },
 { timestamps: true })
 

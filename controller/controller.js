@@ -67,6 +67,9 @@ const register = async (req, res) => {
       });
     }
   };
+
+
+
 //login 
 
 
@@ -96,8 +99,6 @@ const feed = async (req, res) => {
           $inc: { postlike: -1 }
         },{ new: true })
     }
-    // const likecount = await post.findById(postclick);
-    // const totalLikes = likecount.likes.length;
 
     const after=await post.find()
     res.status(200).json({
@@ -186,37 +187,6 @@ const test = async (req,res)=>{
   });
 }
 
-// const createpost = async (req, res) => {
-//   try {
-//     const { posturl, postcaption } = req.body;
-//     console.log(req.body);
-//     const username = req.user.username;
-
-//     const newPost = await post.create({
-//       postuser: username,
-//       posturl,
-//       postcaption,
-//     });
-
-//     res.status(201).json({
-//       success: true,
-//       message: "Post created successfully",
-//       newPost,
-//     });
-//   } catch (error) {
-//     console.log(error);
-
-//     res.status(500).json({
-//       success: false,
-//       message: error.message,
-//     });
-//   }
-// };
-
-
-
-
-
 const createpost = async (req, res) => {
   try {
 
@@ -260,14 +230,6 @@ const createpost = async (req, res) => {
     });
   }
 };
-
-
-
-
-
-
-
-
 
 
 const sug = async (req, res) => {
@@ -317,6 +279,46 @@ catch(err){
 }
 }
 
+//delete post 
 
+const handledelete = async (req, res) => {
+  try {
+    const { postId } = req.params;
 
-module.exports={home,register,feed,login,test,createpost,sug,profile}
+    console.log("Post ID:", postId);
+    console.log("User ID:", req.user.userId);
+
+    // Find post
+    const foundPost = await post.findById(postId);
+
+    if (!foundPost) {
+      return res.status(404).json({
+        message: "Post not found",
+      });
+    }
+
+    // Check ownership
+    if (foundPost.postuser !== req.user.username) {
+      return res.status(403).json({
+        message: "Unauthorized",
+      });
+    }
+
+    // Delete post
+    await post.findByIdAndDelete(postId);
+
+    return res.status(200).json({
+      success: true,
+      message: "Post deleted successfully",
+    });
+
+  } catch (error) {
+    console.error("DELETE ERROR:", error);
+
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+module.exports={home,register,feed,login,test,createpost,sug,profile,handledelete}

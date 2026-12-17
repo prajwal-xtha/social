@@ -11,7 +11,7 @@ const {
   test,
   createpost,
   sug,
-  profile,
+  profile,handledelete,
 } = require("../controller/controller");
 
 //register and login
@@ -22,13 +22,24 @@ routes.post("/register", register);
 //login
 routes.post("/login", login);
 
-//view all user
+//like post
 routes.put("/feed/:postclick", middleware1, feed);
+
 routes.get("/test", middleware1, test);
 //post
 routes.post("/post", middleware1, upload.single("image"), createpost);
+
+
+
 //frend sugestion
 routes.get("/sug", middleware1, sug);
+
+
+
+//view own profile pic
+
 routes.get("/profile", middleware1, profile);
+routes.delete("/delete/:postId",middleware1, handledelete);
+
 
 module.exports = routes;
